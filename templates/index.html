@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Gesture Media Controller</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+    <div class="grid"></div>
+
+    <!-- Header -->
+    <header>
+
+        <h1>🤖 AI Gesture Media Controller</h1>
+
+        <div class="live">
+
+            <span class="dot"></span>
+
+            LIVE
+
+        </div>
+
+    </header>
+
+    <!-- Main -->
+    <div class="container">
+
+        <!-- Video -->
+        <div class="card">
+
+            <h2>🎬 Video Player</h2>
+
+            <video id="player" controls autoplay muted loop>
+
+                <source
+                    src="{{ url_for('static', filename='videos/demo.mp4') }}"
+                    type="video/mp4">
+
+                Your browser does not support the video tag.
+
+            </video>
+
+        </div>
+
+        <!-- Camera -->
+        <div class="card">
+
+            <h2>📷 Camera Feed</h2>
+
+            <img
+                id="camera"
+                src="{{ url_for('video_feed') }}"
+                alt="Camera Feed">
+
+        </div>
+
+    </div>
+
+    <!-- Status -->
+    <div class="status">
+
+        <div class="status-card">
+
+            <h3>Gesture</h3>
+
+            <p id="gesture">Waiting...</p>
+
+        </div>
+
+        <div class="status-card">
+
+            <h3>Action</h3>
+
+            <p id="action">None</p>
+
+        </div>
+
+        <div class="status-card">
+
+            <h3>Confidence</h3>
+
+            <p id="confidence">0%</p>
+
+        </div>
+
+        <div class="status-card">
+
+            <h3>FPS</h3>
+
+            <p id="fps">30</p>
+
+        </div>
+
+    </div>
+
+    <!-- Flash Effect -->
+    <div id="flash"></div>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- Dashboard Updates -->
+    <script>
+
+        async function updateDashboard() {
+
+            try {
+
+                const response = await fetch("/gesture");
+
+                const data = await response.json();
+
+                document.getElementById("gesture").textContent = data.gesture;
+                document.getElementById("action").textContent = data.action;
+                document.getElementById("confidence").textContent =
+                    data.confidence + "%";
+
+            }
+
+            catch (e) {
+
+                console.log(e);
+
+            }
+
+        }
+
+        setInterval(updateDashboard, 300);
+
+    </script>
+
+</body>
+
+</html>
